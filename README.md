@@ -20,15 +20,19 @@ likely to pass 100,000 visits within the following 30 days, likeliest first.
   one-day-spike games (spikes fade within days) and near zero for games with
   two or fewer days of history;
 - scales growth by staying power — favorites share and average session
-  length, both clipped;
+  length, both clipped (dropping this scaling loses 2 of the 12 practice
+  cases, so both signals earn their place);
 - projects daily visits compounding at that rate for 30 days (capped at 20x
   the current level) and picks the game when the projection covers the gap
-  to 100,000 visits.
+  to 100,000 visits with margin (projected / needed >= 1.3).
 
 It also reads the week: the median platform drift of the established games
 decides whether the week is one where nothing breaks out (drift under 0.895
 → empty list, since any pick scores 0 there) or viral (drift over 1.15 →
 fill the list to 10, since with 11+ breakouts the extra picks are free).
+The thresholds sit mid-gap in the practice data: nothing-broke-out weeks
+drift at most 0.865 and quiet weeks at least 0.919; viral weeks drift
+1.20–1.25 against at most 1.03 for normal weeks.
 
 ## Verification
 
